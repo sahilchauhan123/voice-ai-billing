@@ -32,12 +32,9 @@ export function HomeView({
         <CardContent className="p-0">
           {recent.length === 0 ? (
             <div className="p-4 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#64748b]">Supported Features</p>
-              <ul className="list-disc pl-5 space-y-1 text-[13px] text-[#334155]">
-                {SUPPORTED_FEATURES.map((feat) => (
-                  <li key={feat}>{feat}</li>
-                ))}
-              </ul>
+              <p className="text-sm font-medium text-[#0f172a]">
+                To get started, add a customer, then add a product, and finally create an invoice. The invoice will be generated as a PDF. This is Prototype so many things are broken.
+              </p>
             </div>
           ) : (
             <Table>

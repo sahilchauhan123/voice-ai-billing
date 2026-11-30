@@ -1,4 +1,4 @@
-import { Receipt, Sparkles, VolumeX } from 'lucide-react';
+import { AlertTriangle, Receipt, Sparkles, VolumeX } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useBoloBhai } from './controllers/useBoloBhai';
 import { MicBar } from './views/MicBar';
@@ -28,11 +28,21 @@ export function App() {
             <span className="rounded-full bg-[#fef3c7] text-[#b45309] px-2.5 py-1 text-xs font-medium">
               Demo Mode
             </span>
-          )}
-        </div>
+          )}        </div>
       </header>
 
       <main className="max-w-2xl mx-auto px-4 pt-4 space-y-3">
+        {demoMode && (
+          <div className="flex items-start gap-2.5 rounded-xl bg-[#fef3c7] border border-[#fde68a] px-4 py-3 text-sm text-[#92400e]">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#b45309]" />
+            <div>
+              <p className="font-semibold">API Keys Not Set</p>
+              <p className="text-xs mt-0.5">
+                Voice recognition, AI responses, and PDF generation require <code>GROQ_API_KEY</code> and <code>SARVAM_API_KEY</code> to be set. The app is running in demo/offline mode — set the keys in your <code>.env</code> file to enable full functionality.
+              </p>
+            </div>
+          </div>
+        )}
         {messages.map((msg, idx) =>
           msg.role === 'user' ? (
             <div key={msg.id} className="flex justify-end">

@@ -53,7 +53,7 @@ export function useBoloBhai() {
           {
             id: 'init',
             role: 'assistant',
-            text: 'Ready — speak or type to create a bill, check dues, or update stock.',
+            text: 'To get started, add a customer, then add a product, and finally create an invoice. The invoice will be generated as a PDF. We support many features, This is Prototype so many things are broken',
           },
         ]);
       })

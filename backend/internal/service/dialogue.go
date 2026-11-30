@@ -37,6 +37,10 @@ func NewDialogueEngine(repo domain.Repository, billing *BillingService, tr domai
 	return e
 }
 
+func (e *DialogueEngine) IsConfigured() bool {
+	return (e.agent != nil && e.agent.IsConfigured()) || e.parser.IsConfigured() || e.transcriber.IsConfigured()
+}
+
 func (e *DialogueEngine) HandleEvent(ctx context.Context, sessionID string, req domain.EventRequest) (*domain.TurnResponse, error) {
 	sess, err := e.repo.GetSession(ctx, sessionID)
 	if err != nil {

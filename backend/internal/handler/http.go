@@ -274,10 +274,12 @@ func (s *Server) handleCreateSession(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	home, _ := s.repo.GetHomeSummary(r.Context())
+	demoMode := !s.engine.IsConfigured()
 	writeJSON(w, http.StatusCreated, map[string]interface{}{
 		"session_id": sess.ID,
 		"state":      sess.State,
 		"view":       domain.View{V: 1, Type: "home", Data: home},
+		"demo_mode":  demoMode,
 	})
 }
 
